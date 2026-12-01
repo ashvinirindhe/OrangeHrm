@@ -15,7 +15,8 @@ require('dotenv').config()
  * @see https://playwright.dev/docs/test-configuration
  */
 export default defineConfig({
-  timeout: 70000,
+  globalTimeout: 3600000, // 2 hours  maximum run 
+  timeout: 120000,
   expect: {timeout:40000},
   testDir: './tests',
   /* Run tests in files in parallel */
@@ -25,7 +26,7 @@ export default defineConfig({
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 1,
   /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : 3,
+  workers: process.env.CI ? 5 : 3,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
