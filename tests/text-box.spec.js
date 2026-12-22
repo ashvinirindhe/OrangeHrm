@@ -19,3 +19,4 @@ test('submit text box form and verify entered details', async ({ page }) => {
   await expect(output).toContainText(`Current Address :${currentAddress}`);
   await expect(output).toContainText(`Permananet Address :${permanentAddress}`);
 });
+
